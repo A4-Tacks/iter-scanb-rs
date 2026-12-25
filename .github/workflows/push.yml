@@ -9,13 +9,7 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  build-linux:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run docs
-        run: cargo doc --verbose
-      - name: Run tests
-        run: cargo test --verbose
-      - name: Run no_std tests
-        run: cargo test --no-default-features --verbose
+  ci:
+    uses: A4-Tacks/mini-rs-lib-ci/.github/workflows/ci.yml@main
+    with:
+      features_comb: std
